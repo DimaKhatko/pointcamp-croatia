@@ -42,3 +42,7 @@ package-lock.json
 
 # Generated before every build/dev/install by scripts/write-build-date.mjs
 src/lib/buildDate.generated.ts
+
+.design-sync/previews/
+.ds-sync/
+ds-bundle/
