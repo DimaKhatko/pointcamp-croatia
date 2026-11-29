@@ -41,6 +41,5 @@
 - Flag outdated years/dates, template or Lovable leftovers, lorem, `{{placeholders}}`, or mentions belonging to another landing.
 
 ## Pending
-- **Stale FAQ answer "Як змінюється ціна?"** (`data.ts`) still lists the tier "до 31 жовтня — 1 300 € (лише для постійних учасників)", which ended on 31 Oct 2026 and is now in the public HTML and the FAQPage JSON-LD. Copy decision for Dima: drop the past tier.
 - **Subfolder migration to `pointcamp.com.ua/croatia/`** — set Vite `base: "/croatia/"` + `createRouter({ basepath: import.meta.env.BASE_URL })` and re-verify. Not done this session.
 - **Unused Lovable scaffolding** — `src/lib/lovable-error-reporting.ts`, `src/lib/error-capture.ts`, `src/lib/error-page.ts`, `src/lib/config.server.ts`: verify they are truly dead and remove later.

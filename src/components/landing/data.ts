@@ -147,7 +147,7 @@ export const FAQS = [
     q: "Як змінюється ціна?",
     // Prices come from the ladder in src/lib/pricing.ts so this answer cannot drift
     // from the price block; the wording of the periods is plain prose.
-    a: `до 31 жовтня — ${formatPrice(TIERS[0].price)} (лише для постійних учасників); 1 листопада – 31 грудня — ${formatPrice(TIERS[1].price)}; січень – березень — ${formatPrice(TIERS[2].price)}; квітень – червень — ${formatPrice(TIERS[3].price)}. Знижки: Поїнтерам (тим, хто вже був у Point Camp) — 100 €; дітям з однієї родини — 100 € на кожну дитину, якщо їдуть уперше; «Приведіть друга» — 50 € вам обом; за повну оплату одразу — 50 €.`,
+    a: `1 листопада – 31 грудня — ${formatPrice(TIERS[1].price)}; січень – березень — ${formatPrice(TIERS[2].price)}; квітень – червень — ${formatPrice(TIERS[3].price)}. Знижки: Поїнтерам (тим, хто вже був у Point Camp) — 100 €; дітям з однієї родини — 100 € на кожну дитину, якщо їдуть уперше; «Приведіть друга» — 50 € вам обом; за повну оплату одразу — 50 €.`,
   },
   {
     q: "Який порядок оплати?",
