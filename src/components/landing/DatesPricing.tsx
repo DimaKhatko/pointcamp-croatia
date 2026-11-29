@@ -208,7 +208,7 @@ export function DatesPricing() {
         {DISCOUNTS.length > 0 && (
           <div className="mt-14">
             <h3 className="text-xl font-bold text-foreground">Знижки</h3>
-            <ul className="mt-5 grid max-w-sm grid-cols-1 gap-3 sm:gap-4">
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {DISCOUNTS.map((d) => (
                 <li
                   key={d.title}

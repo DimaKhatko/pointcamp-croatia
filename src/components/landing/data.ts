@@ -119,8 +119,20 @@ export const NOT_INCLUDED = [
   "Кишенькові витрати (~100 €)",
 ];
 
-/** Discount cards. While empty the "Знижки" block is not rendered (DatesPricing). */
-export const DISCOUNTS: { title: string; subtitle?: string; value: string }[] = [];
+/**
+ * Discount cards (DatesPricing); while empty the "Знижки" block is not rendered. Keep the
+ * FAQ answers "Як змінюється ціна?" and "Який порядок оплати?" in step with this list.
+ */
+export const DISCOUNTS: { title: string; subtitle?: string; value: string }[] = [
+  { title: "Поїнтерам", subtitle: "Для тих, хто вже був у Point Camp.", value: "−100 €" },
+  {
+    title: "Дітям з однієї родини",
+    subtitle: "На кожну дитину, якщо їдуть уперше.",
+    value: "−100 €",
+  },
+  { title: "Приведіть друга", subtitle: "Знижка вам обом.", value: "−50 €" },
+  { title: "Повна оплата", subtitle: "При оплаті всієї суми одразу.", value: "−50 €" },
+];
 
 export const FAQS = [
   {
@@ -135,11 +147,11 @@ export const FAQS = [
     q: "Як змінюється ціна?",
     // Prices come from the ladder in src/lib/pricing.ts so this answer cannot drift
     // from the price block; the wording of the periods is plain prose.
-    a: `до 31 жовтня — ${formatPrice(TIERS[0].price)} (лише для постійних учасників); 1 листопада – 31 грудня — ${formatPrice(TIERS[1].price)}; січень – березень — ${formatPrice(TIERS[2].price)}; квітень – червень — ${formatPrice(TIERS[3].price)}. Знижки не сумуються.`,
+    a: `до 31 жовтня — ${formatPrice(TIERS[0].price)} (лише для постійних учасників); 1 листопада – 31 грудня — ${formatPrice(TIERS[1].price)}; січень – березень — ${formatPrice(TIERS[2].price)}; квітень – червень — ${formatPrice(TIERS[3].price)}. Знижки: Поїнтерам (тим, хто вже був у Point Camp) — 100 €; дітям з однієї родини — 100 € на кожну дитину, якщо їдуть уперше; «Приведіть друга» — 50 € вам обом; за повну оплату одразу — 50 €.`,
   },
   {
     q: "Який порядок оплати?",
-    a: "Аванс 500 €, щоб забронювати місце для дитини. Повну суму вносите не пізніше ніж за 31 день до заїзду. При повній оплаті — додаткова знижка 50 €.",
+    a: "Аванс 500 €, щоб забронювати місце для дитини. Повну суму вносите не пізніше ніж за 31 день до заїзду. Якщо сплатити всю суму одразу — знижка 50 €.",
   },
   {
     q: "Чи можна оплатити частинами?",
