@@ -21,25 +21,15 @@ const SKELETON_TEXT =
   "animate-pulse select-none rounded bg-white/15 text-transparent [box-decoration-break:clone]";
 
 /**
- * The text lines under/next to the big price for the current tier. The presale
- * shows who it is for and what comes next; later tiers only "until X · from Y"
- * (the returning-participant discount is its own card below), and the last tier
- * is the bare price.
+ * The text line under the big price: "until X · from Y — price" while a later tier
+ * exists; the last tier is the bare price.
  */
-function priceLines(state: PriceState): { line: string | null; small: string | null } {
-  if (state.returningOnly) {
-    return {
-      line: `Для тих, хто вже був з нами · до ${formatUkDate(state.end ?? "")}`,
-      small: state.next
-        ? `З ${formatUkDate(state.next.start)} — ${formatPrice(state.next.price)}`
-        : null,
-    };
-  }
-  const until = state.end ? `до ${formatUkDate(state.end)}` : null;
+function priceLine(state: PriceState): string | null {
+  if (!state.end) return null;
   const next = state.next
     ? ` · з ${formatUkDate(state.next.start)} — ${formatPrice(state.next.price)}`
     : "";
-  return { line: until ? `${until}${next}` : null, small: null };
+  return `до ${formatUkDate(state.end)}${next}`;
 }
 
 export function DatesPricing() {
@@ -48,7 +38,7 @@ export function DatesPricing() {
   // `state` is the live tier once mounted and the build-day tier before that (then
   // `ready` is false and the content is drawn as a same-size skeleton), see usePriceState.
   const { state: priceState, ready } = usePriceState();
-  const lines = priceLines(priceState);
+  const line = priceLine(priceState);
 
   // Ring pulse on the CTA, once: the first time it is ≥60% in view (never on re-entry,
   // never with reduced motion).
@@ -124,14 +114,9 @@ export function DatesPricing() {
                 >
                   {formatPrice(priceState.price)}
                 </span>
-                {lines.line && (
+                {line && (
                   <p className="mt-2 max-w-[22rem] text-base font-medium text-primary-foreground/90">
-                    <span className={ready ? undefined : SKELETON_TEXT}>{lines.line}</span>
-                  </p>
-                )}
-                {lines.small && (
-                  <p className="max-w-[22rem] text-sm text-primary-foreground/70">
-                    <span className={ready ? undefined : SKELETON_TEXT}>{lines.small}</span>
+                    <span className={ready ? undefined : SKELETON_TEXT}>{line}</span>
                   </p>
                 )}
               </div>

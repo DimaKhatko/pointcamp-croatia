@@ -12,7 +12,7 @@ import { Safety } from "@/components/landing/Safety";
 import { Footer } from "@/components/landing/Footer";
 import { StickyApplyButton } from "@/components/landing/StickyApplyButton";
 import { FAQS } from "@/components/landing/data";
-import { getKyivDateString, getPublicOffer } from "@/lib/pricing";
+import { getKyivDateString, getPriceState } from "@/lib/pricing";
 import { BUILD_DATE } from "@/lib/buildDate.generated";
 
 /**
@@ -53,10 +53,9 @@ const TITLE = "Англомовний літній кемп у Хорватії 
 const DESCRIPTION =
   "Англомовний кемп на Адріатиці 31.07–09.08.2027. Англійська щодня, безпека 24/7, 15 років досвіду. Діти щасливі, батьки спокійні. Лише 55 місць.";
 
-/** JSON-LD Offer price fields for today's date in Kyiv (never the presale price). */
-function offerPrice(): { price: string; validFrom?: string } {
-  const { price, validFrom } = getPublicOffer(getKyivDateString());
-  return validFrom ? { price: String(price), validFrom } : { price: String(price) };
+/** JSON-LD Offer price (the current tier, as a string) for today's date in Kyiv. */
+function offerPrice(): { price: string } {
+  return { price: String(getPriceState(getKyivDateString()).price) };
 }
 
 const ORG_ID = "https://pointcamp.com.ua/#organization";
@@ -130,15 +129,15 @@ function structuredData() {
         },
         offers: {
           "@type": "Offer",
-          // Public price at build time (see src/lib/pricing.ts): the presale price is
-          // never published, so until the presale ends this is the first public tier
-          // with validFrom. Rebuild and redeploy on every switch date.
+          // Price of the current tier at build time (see src/lib/pricing.ts). Rebuild and
+          // redeploy on every switch date (1 Jan 2027, 1 Apr 2027).
           ...offerPrice(),
           priceCurrency: "EUR",
           availability: "https://schema.org/LimitedAvailability",
           url: `${SITE_URL}#apply`,
         },
         organizer: { "@id": ORG_ID },
+        performer: { "@type": "Organization", name: "Point Camp", url: "https://pointcamp.com.ua/" },
       },
       {
         "@type": "FAQPage",

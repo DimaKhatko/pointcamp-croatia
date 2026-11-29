@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { QUICK_FACTS } from "./data";
-import { priceChipLabel } from "@/lib/pricing";
+import { formatPrice } from "@/lib/pricing";
 import { usePriceState } from "@/lib/usePriceState";
 import { HeroSunGlow } from "./decor/HeroSunGlow";
 import { HeroWaveDivider } from "./decor/HeroWaveDivider";
@@ -81,7 +81,7 @@ export function Hero() {
                       ready ? "" : "animate-pulse select-none rounded bg-white/25 text-transparent"
                     }`}
                   >
-                    {priceChipLabel(priceState)}
+                    {formatPrice(priceState.price)}
                   </span>
                 ) : (
                   fact
