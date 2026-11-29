@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/write-build-date.mjs && vite dev",
-    "build": "node scripts/write-build-date.mjs && vite build",
-    "build:dev": "node scripts/write-build-date.mjs && vite build --mode development",
+    "build": "node scripts/write-build-date.mjs && vite build && node scripts/stamp-sitemap.mjs",
+    "build:dev": "node scripts/write-build-date.mjs && vite build --mode development && node scripts/stamp-sitemap.mjs",
+    "postinstall": "node scripts/write-build-date.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."

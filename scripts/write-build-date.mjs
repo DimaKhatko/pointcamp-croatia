@@ -1,10 +1,10 @@
-// Writes src/lib/buildDate.generated.ts with today's calendar date in Europe/Kyiv and
-// sets <lastmod> in public/sitemap.xml to the same date.
-// Runs before every `build` (see package.json). The price skeletons are sized from
+// Writes src/lib/buildDate.generated.ts (gitignored, so builds never dirty the working
+// tree) with today's calendar date in Europe/Kyiv. Runs before every `build`/`dev` and
+// after `bun install` (see package.json); scripts/stamp-sitemap.mjs reads the same date. The price skeletons are sized from
 // the price tier current on this date, so the site must be rebuilt on each tier
 // switch date (see CLAUDE.md, "Pricing"). BUILD_DATE=YYYY-MM-DD overrides the date
 // (for testing a build as if it ran on another day).
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 
 function kyivToday() {
   for (const timeZone of ["Europe/Kyiv", "Europe/Kiev"]) {
@@ -36,11 +36,5 @@ writeFileSync(
     `// Calendar date of the build in Europe/Kyiv; sizes the price skeletons.\n` +
     `export const BUILD_DATE = "${date}";\n`,
 );
-
-// sitemap.xml lastmod = build date (the file is committed, like the generated module).
-const sitemap = new URL("../public/sitemap.xml", import.meta.url);
-const xml = readFileSync(sitemap, "utf8");
-if (!/<lastmod>[^<]*<\/lastmod>/.test(xml)) throw new Error("public/sitemap.xml has no <lastmod>");
-writeFileSync(sitemap, xml.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${date}</lastmod>`));
 
 console.log(`build date (Kyiv): ${date}`);
