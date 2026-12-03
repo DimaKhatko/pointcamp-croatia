@@ -84,7 +84,7 @@ function structuredData() {
         ],
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+380662217373",
+          telephone: "+380992217373",
           contactType: "customer service",
           email: "contact@pointcamp.com.ua",
           availableLanguage: ["uk"],
