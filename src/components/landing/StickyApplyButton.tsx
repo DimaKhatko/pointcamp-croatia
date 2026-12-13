@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { scrollToHash } from "@/lib/smooth-anchors";
 
 const FORM_ID = "apply";
 const PRICE_ID = "price";
@@ -41,7 +42,7 @@ export function StickyApplyButton() {
   }, []);
 
   const scrollToPrice = () => {
-    document.getElementById(PRICE_ID)?.scrollIntoView({ behavior: "smooth" });
+    scrollToHash(`#${PRICE_ID}`);
   };
 
   return (

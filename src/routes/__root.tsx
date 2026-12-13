@@ -29,6 +29,7 @@ const GTM_LOADER = `(function(w,d){var done=0,ev=['pointerdown','scroll','keydow
 import appCss from "../styles.css?url";
 import kyivTypeSansUrl from "../assets/fonts/KyivTypeSans-Sub.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SMOOTH_ANCHORS } from "../lib/smooth-anchors";
 
 function NotFoundComponent() {
   return (
@@ -141,6 +142,8 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
     scripts: [
+      // Smooth anchor scrolling for every in-page link, from the first paint (src/lib/smooth-anchors.ts).
+      { children: SMOOTH_ANCHORS },
       // Declared before anything else runs; gtm.js itself is deferred (GTM_LOADER).
       { children: "window.dataLayer=window.dataLayer||[];" },
     ],
