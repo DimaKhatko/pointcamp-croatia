@@ -20,7 +20,7 @@
 
 ## Newsletter subscription (15.12.2026)
 - `src/components/landing/Subscribe.tsx` (`placement="price"`: card at the end of `DatesPricing`; `placement="footer"`: row above the copyright line) + `src/lib/subscribe.ts` (`SUBSCRIBE_PROGRAM`). Copy fixed by Dima: «Підпишіться на розсилку PointCamp» / «Першими дізнавайтеся, коли відкриваємо набір, і читайте корисне про дитячі поїздки. Відписатися можна будь-коли.» / «Підписатися» / «Дякуємо! Ви в розсилці PointCamp.»; never say how often letters come. No consent checkbox, no double opt-in; honeypot `website`; the button is disabled until hydration (no pre-hydration guard on this site).
-- POST to the leads webhook with `kind: "subscribe"` (+ `landing`, `program`, `placement`, `email`, `page_url`, `utm_*`, `submitted_at`, `test`); Make «Integration Webhooks» routes it to the «Подписки» sheet and SendPulse book 89689001; leads have no `kind`. dataLayer `{ event: "newsletter_subscribe", placement }` after a confirmed 2xx, never on `?test=1` / `?qa=1`.
+- POST to the leads webhook with `kind: "subscribe"` (+ `landing`, `program`, `placement`, `email`, `page_url`, `utm_*`, `submitted_at`, `test`); Make «Integration Webhooks» routes it to the SendPulse book 89689001 «PointCamp — розсилка» (one module, variables `program` and `source` = landing; no sheet, Dima 15.12); leads have no `kind`. dataLayer `{ event: "newsletter_subscribe", placement }` after a confirmed 2xx, never on `?test=1` / `?qa=1`.
 
 ## Commands
 - `bun install`
