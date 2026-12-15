@@ -1,6 +1,7 @@
 import { Mail, Phone, MessageCircle, MessageSquare, Send, Facebook, Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo-pointcamp.svg";
+import { Subscribe } from "./Subscribe";
 
 export function Footer() {
   // The year is read after mount: a server-rendered page built in one year and
@@ -141,6 +142,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <Subscribe placement="footer" />
 
         <div className="mt-12 border-t border-border pt-6 text-center text-xs text-muted-foreground">
           © <span className={year === null ? "invisible" : undefined}>{year ?? 2026}</span> Point Camp. Усі права захищені.

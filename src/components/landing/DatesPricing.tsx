@@ -5,6 +5,7 @@ import { INCLUDED, NOT_INCLUDED, DISCOUNTS } from "./data";
 import { formatPrice, formatUkDate } from "@/lib/pricing";
 import type { PriceState } from "@/lib/pricing";
 import { usePriceState } from "@/lib/usePriceState";
+import { Subscribe } from "./Subscribe";
 
 /**
  * "Дати та вартість". Dates, inclusions and discounts are plain constants
@@ -213,6 +214,10 @@ export function DatesPricing() {
             </ul>
           </div>
         )}
+
+        <div className="mt-12">
+          <Subscribe placement="price" />
+        </div>
       </div>
     </section>
   );
