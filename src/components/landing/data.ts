@@ -11,8 +11,10 @@ export const QUICK_FACTS: ReadonlyArray<string | typeof PRICE_FACT> = [
   "Адріатика",
   PRICE_FACT,
   "55 місць",
-  "31.07 — 09.08",
 ];
+
+/** Camp dates, shown as a separate chip at the top of the hero (next to the season badge). */
+export const HERO_DATES = "31.07 — 09.08";
 
 export const WHY_CARDS = [
   {

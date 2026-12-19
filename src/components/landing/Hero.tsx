@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
-import { QUICK_FACTS } from "./data";
+import { HERO_DATES, QUICK_FACTS } from "./data";
 import { formatPrice } from "@/lib/pricing";
 import { usePriceState } from "@/lib/usePriceState";
 import { HeroSunGlow } from "./decor/HeroSunGlow";
@@ -23,10 +23,19 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-32 md:px-6 md:pb-24 md:pt-40">
         <div className="grid w-full grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:max-[1099px]:gap-x-[88px]">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-sun" />
-              Літо 2027 · Pakoštane, Хорватія
-            </span>
+            {/* Season badge + camp dates: the dates sit at the very top of the hero so
+                they read at first glance, on phones too (the quick-facts row is below
+                the fold there). */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-sun" />
+                Літо 2027 · Pakoštane, Хорватія
+              </span>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-3.5 py-1.5 text-sm font-bold text-primary shadow-[0_6px_18px_-10px_rgba(0,0,0,0.45)]">
+                <CalendarIcon />
+                {HERO_DATES}
+              </span>
+            </div>
 
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.05] text-white drop-shadow-sm max-lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.5),0_2px_14px_rgba(0,20,40,0.6)] lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.4),0_2px_12px_rgba(0,20,40,0.45)] sm:text-5xl md:text-6xl lg:text-7xl">
               Десять днів, які ваша дитина пам'ятатиме&nbsp;<Underline color="sun">все життя</Underline>
@@ -93,6 +102,15 @@ export function Hero() {
       </div>
       <HeroWaveDivider />
     </section>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-sun" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <rect x="2" y="3" width="12" height="11" rx="2.5" />
+      <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
+    </svg>
   );
 }
 
