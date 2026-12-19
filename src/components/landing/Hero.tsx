@@ -38,12 +38,13 @@ export function Hero() {
             </div>
 
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.05] text-white drop-shadow-sm max-lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.5),0_2px_14px_rgba(0,20,40,0.6)] lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.4),0_2px_12px_rgba(0,20,40,0.45)] sm:text-5xl md:text-6xl lg:text-7xl">
-              Десять днів, які ваша дитина пам'ятатиме&nbsp;<Underline color="sun">все життя</Underline>
+              Десять днів, які ваша дитина пам'ятатиме&nbsp;
+              <Underline color="sun">все життя</Underline>
             </h1>
 
             <p className="mt-6 max-w-2xl text-balance text-lg text-white/90 max-lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.5),0_2px_14px_rgba(0,20,40,0.6)] lg:[text-shadow:0_1px_2px_rgba(0,20,40,0.4),0_2px_12px_rgba(0,20,40,0.45)] md:text-xl">
-              Адріатичне море, сосновий ліс і команда, що стає сім'єю. Англомовний
-              кемп у Хорватії для дітей 8–17 — без скролінгу, з живою англійською щодня.
+              Адріатичне море, сосновий ліс і команда, що стає сім'єю. Англомовний кемп у Хорватії
+              для дітей 8–17 — без скролінгу, з живою англійською щодня.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -71,7 +72,9 @@ export function Hero() {
 
         <ul className="mt-12 flex flex-wrap gap-2 md:gap-3">
           {QUICK_FACTS.map((fact, i) => {
-            const dot = ["var(--sun)", "var(--mint)", "var(--sea)", "var(--sand)", "var(--sun)"][i % 5];
+            const dot = ["var(--sun)", "var(--mint)", "var(--sea)", "var(--sand)", "var(--sun)"][
+              i % 5
+            ];
             const isPrice = typeof fact !== "string";
             return (
               <li
@@ -107,7 +110,15 @@ export function Hero() {
 
 function CalendarIcon() {
   return (
-    <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-sun" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      className="h-3.5 w-3.5 shrink-0 text-sun"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    >
       <rect x="2" y="3" width="12" height="11" rx="2.5" />
       <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
     </svg>
@@ -140,8 +151,22 @@ function HeroBackground() {
     `${HERO_BG}hero-bg-mobile-640.${ext} 640w, ${HERO_BG}hero-bg-mobile-828.${ext} 828w`;
   return (
     <picture>
-      <source media="(min-width: 1024px)" type="image/avif" srcSet={desktop("avif")} sizes="100vw" width={1920} height={1438} />
-      <source media="(min-width: 1024px)" type="image/webp" srcSet={desktop("webp")} sizes="100vw" width={1920} height={1438} />
+      <source
+        media="(min-width: 1024px)"
+        type="image/avif"
+        srcSet={desktop("avif")}
+        sizes="100vw"
+        width={1920}
+        height={1438}
+      />
+      <source
+        media="(min-width: 1024px)"
+        type="image/webp"
+        srcSet={desktop("webp")}
+        sizes="100vw"
+        width={1920}
+        height={1438}
+      />
       <source type="image/avif" srcSet={mobile("avif")} sizes="100vw" width={828} height={1472} />
       <source type="image/webp" srcSet={mobile("webp")} sizes="100vw" width={828} height={1472} />
       <img
@@ -212,9 +237,7 @@ function HeroCollage() {
       </figure>
 
       {/* Duck card — mobile: right of the row (7°); desktop: top-right corner (6°) */}
-      <figure
-        className="polaroid polaroid-tilt relative order-3 shrink-0 w-[var(--w-side)] [--tilt:7deg] lg:absolute lg:-right-[4px] lg:-top-[55px] lg:w-[184px] lg:[--tilt:6deg] xl:-right-[55px]"
-      >
+      <figure className="polaroid polaroid-tilt relative order-3 shrink-0 w-[var(--w-side)] [--tilt:7deg] lg:absolute lg:-right-[4px] lg:-top-[55px] lg:w-[184px] lg:[--tilt:6deg] xl:-right-[55px]">
         <div className="relative aspect-square overflow-hidden rounded-[2px]">
           <ResponsiveImage
             image="hero-duck"
@@ -226,7 +249,14 @@ function HeroCollage() {
         <span
           className="tape tape-sm -top-2 lg:-top-3"
           aria-hidden
-          style={{ "--tape-color": "var(--mint)", "--tape-rotate": "-4deg", left: "50%", transform: "translateX(-50%)" } as CSSProperties}
+          style={
+            {
+              "--tape-color": "var(--mint)",
+              "--tape-rotate": "-4deg",
+              left: "50%",
+              transform: "translateX(-50%)",
+            } as CSSProperties
+          }
         />
         <figcaption className="mt-2 text-balance text-center font-display text-[11px] font-semibold leading-tight text-foreground lg:text-[13px]">
           Helmet on. Duck on.
@@ -235,9 +265,7 @@ function HeroCollage() {
 
       {/* Crew card — mobile: left of the row (-6°); desktop: bottom-left corner
           (-8°), shifted well left so it clears the central caption. */}
-      <figure
-        className="polaroid polaroid-tilt relative order-1 shrink-0 w-[var(--w-side)] [--tilt:-6deg] lg:absolute lg:-bottom-[62px] lg:-left-[83px] lg:w-[184px] lg:[--tilt:-8deg]"
-      >
+      <figure className="polaroid polaroid-tilt relative order-1 shrink-0 w-[var(--w-side)] [--tilt:-6deg] lg:absolute lg:-bottom-[62px] lg:-left-[83px] lg:w-[184px] lg:[--tilt:-8deg]">
         <div className="relative aspect-square overflow-hidden rounded-[2px]">
           <ResponsiveImage
             image="hero-crew"
@@ -249,7 +277,14 @@ function HeroCollage() {
         <span
           className="tape tape-sm -top-2 lg:-top-3"
           aria-hidden
-          style={{ "--tape-color": "var(--sun)", "--tape-rotate": "5deg", left: "50%", transform: "translateX(-50%)" } as CSSProperties}
+          style={
+            {
+              "--tape-color": "var(--sun)",
+              "--tape-rotate": "5deg",
+              left: "50%",
+              transform: "translateX(-50%)",
+            } as CSSProperties
+          }
         />
         <figcaption className="mt-2 text-balance text-center font-display text-[11px] font-semibold leading-tight text-foreground lg:text-[13px]">
           The squad
