@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitLead } from "@/lib/submitLead";
+import { TapField, useTapForm } from "@/lib/tap-field";
 
 const schema = z.object({
   name: z
@@ -45,6 +46,7 @@ const TG_CHAT_LINK = "https://t.me/point_camp";
 
 export function ApplicationForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const tap = useTapForm();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -75,7 +77,10 @@ export function ApplicationForm() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    // Submitted untouched: mount the fields so that the errors have something to point at.
+    tap.openAll();
+    const formData = new FormData(formElement);
     void form.handleSubmit(() => send(formData))(event);
   };
 
@@ -164,7 +169,10 @@ export function ApplicationForm() {
                 required
                 error={form.formState.errors.name?.message}
               >
-                <Input
+                <TapField
+                  tap={tap}
+                  as={Input}
+                  closedClass="h-9 items-center py-1 whitespace-nowrap"
                   id="name"
                   autoComplete="name"
                   placeholder="Як до Вас звертатись"
@@ -178,7 +186,10 @@ export function ApplicationForm() {
                 required
                 error={form.formState.errors.phone?.message}
               >
-                <Input
+                <TapField
+                  tap={tap}
+                  as={Input}
+                  closedClass="h-9 items-center py-1 whitespace-nowrap"
                   id="phone"
                   type="tel"
                   inputMode="tel"
@@ -196,7 +207,10 @@ export function ApplicationForm() {
               required
               error={form.formState.errors.email?.message}
             >
-              <Input
+              <TapField
+                tap={tap}
+                as={Input}
+                closedClass="h-9 items-center py-1 whitespace-nowrap"
                 id="email"
                 type="email"
                 autoComplete="email"
@@ -212,7 +226,10 @@ export function ApplicationForm() {
               required
               error={form.formState.errors.participant?.message}
             >
-              <Textarea
+              <TapField
+                tap={tap}
+                as={Textarea}
+                closedClass="min-h-[114px] items-start py-2 md:min-h-[98px]"
                 id="participant"
                 rows={4}
                 placeholder="Ім'я та вік дитини, рівень англійської, особливі побажання"
