@@ -30,6 +30,7 @@ import appCss from "../styles.css?url";
 import kyivTypeSansUrl from "../assets/fonts/KyivTypeSans-Sub.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SMOOTH_ANCHORS } from "../lib/smooth-anchors";
+import { SUBSCRIBE_GUARD } from "@/lib/subscribe-guard";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,8 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
     scripts: [
+      // Newsletter fields stay out of the lead form autofill (src/lib/subscribe-guard.ts).
+      { children: SUBSCRIBE_GUARD },
       // Smooth anchor scrolling for every in-page link, from the first paint (src/lib/smooth-anchors.ts).
       { children: SMOOTH_ANCHORS },
       // Declared before anything else runs; gtm.js itself is deferred (GTM_LOADER).
