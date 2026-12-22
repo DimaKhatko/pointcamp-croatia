@@ -53,3 +53,7 @@
 ## Pending
 - **Subfolder migration to `pointcamp.com.ua/croatia/`** — set Vite `base: "/croatia/"` + `createRouter({ basepath: import.meta.env.BASE_URL })` and re-verify. Not done this session.
 - **Unused Lovable scaffolding** — `src/lib/lovable-error-reporting.ts`, `src/lib/error-capture.ts`, `src/lib/error-page.ts`, `src/lib/config.server.ts`: verify they are truly dead and remove later.
+
+## IndexNow (22.12.2026)
+- `scripts/indexnow.mjs` tells Bing about an update after every `firebase deploy` (`postdeploy` hook in `firebase.json`). It reads the URLs from `dist/client/sitemap.xml`, does nothing when the sitemap is empty (noindex) and never fails a deploy. Look for `IndexNow: <host>, 1 URL(s), HTTP 200` (or 202) in the deploy output.
+- The key file `public/e8e4e00a829a25ba042a65bf0c461291.txt` is public by design and is the same on every PointCamp landing: never delete or rename it.
