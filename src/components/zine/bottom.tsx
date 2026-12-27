@@ -140,7 +140,7 @@ export function ZForm() {
               </button>
             </div>
           ) : status === "error" ? (
-            <div role="alert" className="z-card-sm mt-7 rounded-2xl bg-zglow p-6 text-center">
+            <div role="alert" className="z-card-sm mt-7 rounded-2xl bg-zsunlight p-6 text-center">
               <h3 className="text-2xl font-extrabold text-zink">Не вдалося надіслати заявку</h3>
               <p className="mt-3 text-base text-zink/85">
                 Спробуйте ще раз або напишіть нам у Telegram — відповімо швидко.

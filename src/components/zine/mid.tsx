@@ -330,7 +330,7 @@ const ACTIVITIES: { name: string; cat: string }[] = [
   { name: "Soft skills", cat: "soft" },
 ];
 
-const REASON_BG = ["bg-zsurface", "bg-zglow", "bg-zsurface"];
+const REASON_BG = ["bg-zsurface", "bg-zsunlight", "bg-zsurface"];
 
 export function ZProgram() {
   const [cat, setCat] = useState<string>("all");
@@ -467,7 +467,7 @@ const PHASE_SKIN: Record<string, { card: string; time: string; body: string; lin
     line: "border-zink/15",
   },
   noon: {
-    card: "bg-zglow text-zink",
+    card: "bg-zsunlight text-zink",
     time: "text-zpurple",
     body: "text-zmuted",
     line: "border-zink/15",

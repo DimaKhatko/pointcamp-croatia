@@ -89,7 +89,7 @@ export function ZResort() {
               ))}
             </ul>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="z-card-sm rounded-xl bg-zglow p-4">
+              <div className="z-card-sm rounded-xl bg-zsunlight p-4">
                 <p className="text-[15px] font-extrabold leading-snug text-zink">
                   All-inclusive, 4 рази на день
                 </p>

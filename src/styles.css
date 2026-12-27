@@ -429,7 +429,11 @@
 }
 
 @theme {
-  --color-zpaper: oklch(0.9528 0.0209 88.72);
+  /* Page background: Dima's cream beige #FFE8C7, the section colour of the old page
+     (his choice, 27.12.2026), in place of the kit's zine paper #F5EFE0. */
+  --color-zpaper: oklch(0.9413 0.05 76.9);
+  /* Pale sun for the few cards that were cream-on-paper in the kit (#FFF0B8). */
+  --color-zsunlight: oklch(0.954 0.085 95);
   --color-zsurface: oklch(0.9942 0.0069 88.64);
   --color-zink: oklch(0.2307 0.0181 305.18);
   --color-zmuted: oklch(0.4379 0.032 301.89);
