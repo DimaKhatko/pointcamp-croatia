@@ -103,6 +103,44 @@ export function ZHero() {
             Десять днів, які ваша дитина пам'ятатиме <span className="z-mark-sun">все життя</span>
           </h1>
         </div>
+        {/* Text and buttons come before the collage: on phones the booking button must be visible
+            without scrolling. From lg the grid puts the collage on the right. */}
+        <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="max-w-[34rem] lg:mt-5 text-[1.0625rem] leading-relaxed text-zmuted md:text-lg">
+            Адріатичне море, сосновий ліс і команда, що стає сім'єю. Англомовний кемп у Хорватії для
+            дітей 8–17 — без скролінгу, з живою англійською щодня.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <ZLink href="#dates">Забронювати</ZLink>
+            <ZLink href="#program" tone="outline">
+              Дивитися програму <ArrowRight className="h-4 w-4" aria-hidden />
+            </ZLink>
+          </div>
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {QUICK_FACTS.map((fact) =>
+              fact === PRICE_FACT ? (
+                <li
+                  key="price"
+                  aria-hidden={!ready}
+                  className="z-card-sm rounded-md bg-zsun px-2.5 py-1.5 text-[13px] font-bold tabular-nums leading-none text-zink"
+                >
+                  <span
+                    className={ready ? undefined : "animate-pulse select-none text-transparent"}
+                  >
+                    {formatPrice(state.price)}
+                  </span>
+                </li>
+              ) : (
+                <li
+                  key={fact as string}
+                  className="z-card-sm rounded-md bg-zsurface px-2.5 py-1.5 text-[13px] font-bold tabular-nums leading-none text-zink"
+                >
+                  {fact as string}
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
         <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center">
           <div className="relative mx-auto h-[336px] w-full max-w-[390px] sm:h-[430px] sm:max-w-[480px] md:h-[500px] md:max-w-[560px]">
             <figure
@@ -147,42 +185,6 @@ export function ZHero() {
               </figcaption>
             </figure>
           </div>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <p className="max-w-[34rem] lg:mt-5 text-[1.0625rem] leading-relaxed text-zmuted md:text-lg">
-            Адріатичне море, сосновий ліс і команда, що стає сім'єю. Англомовний кемп у Хорватії для
-            дітей 8–17 — без скролінгу, з живою англійською щодня.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ZLink href="#dates">Забронювати</ZLink>
-            <ZLink href="#program" tone="outline">
-              Дивитися програму <ArrowRight className="h-4 w-4" aria-hidden />
-            </ZLink>
-          </div>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {QUICK_FACTS.map((fact) =>
-              fact === PRICE_FACT ? (
-                <li
-                  key="price"
-                  aria-hidden={!ready}
-                  className="z-card-sm rounded-md bg-zsun px-2.5 py-1.5 text-[13px] font-bold tabular-nums leading-none text-zink"
-                >
-                  <span
-                    className={ready ? undefined : "animate-pulse select-none text-transparent"}
-                  >
-                    {formatPrice(state.price)}
-                  </span>
-                </li>
-              ) : (
-                <li
-                  key={fact as string}
-                  className="z-card-sm rounded-md bg-zsurface px-2.5 py-1.5 text-[13px] font-bold tabular-nums leading-none text-zink"
-                >
-                  {fact as string}
-                </li>
-              ),
-            )}
-          </ul>
         </div>
       </Wrap>
     </section>
