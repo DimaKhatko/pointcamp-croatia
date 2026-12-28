@@ -1,0 +1,69 @@
+# LIVE domain https://croatia.pointcamp.com.ua. Only after Dima's "ok".
+# Runs when a line is added to .github/live-releases.md, by the "Run workflow" button,
+# and once by schedule: 1 January 2027, 00:10 Kyiv time, the price switch.
+name: Deploy to LIVE domain
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/live-releases.md
+  workflow_dispatch:
+  schedule:
+    - cron: "10 22 31 12 *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 != '' }}
+    steps:
+      # The cron line has no year. Dima's "ok" covers 1 January 2027 only.
+      - name: Scheduled run only on the approved day
+        if: github.event_name == 'schedule'
+        run: test "$(TZ=Europe/Kyiv date +%F)" = "2027-01-01"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Build
+        run: |
+          bun install --frozen-lockfile
+          rm -rf dist
+          bun run build
+
+      - name: Check the static page
+        run: node scripts/check-static.mjs
+
+      - name: No Firebase key yet
+        if: env.HAS_KEY != 'true'
+        run: |
+          echo "::error::Built but NOT deployed, the secret FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 is missing"
+          exit 1
+
+      # The key exists only in this step, after the site is built.
+      # IndexNow (Bing) runs from the postdeploy hook in firebase.json.
+      - name: Deploy
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24 }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-key.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_KEY
+          npx --yes firebase-tools@16.0.1 deploy --only hosting:croatia \
+            --project pointcamp-a1a24 --non-interactive -m "${GITHUB_SHA::7}"

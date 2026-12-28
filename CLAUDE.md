@@ -28,7 +28,9 @@
 - `bun install`
 - `rm -rf dist && bun run build`
 - `bunx serve dist/client -p 5000`
-- `firebase deploy --only hosting:croatia` — deploys are done by Dima only.
+- `node scripts/check-static.mjs` — checks the built page (price in the page and in JSON-LD, form, GTM, Bing meta, FAQ).
+- **Live deploy goes through GitHub Actions** (`.github/workflows/deploy-live.yml`, secret `FIREBASE_SERVICE_ACCOUNT_POINTCAMP_A1A24`), **only after Dima's «ок» for this release**: add a line to `.github/live-releases.md` and push it to `main`, then follow the run to the end. Other pushes to `main` deploy nothing; there is no test address. One scheduled run: 1 January 2027, 00:10 Kyiv time, the price switch (any other year it stops by itself).
+- Fallback by hand (Dima): `rm -rf dist && bun run build`, then `firebase deploy --only hosting:croatia`. Roll back: Firebase console > Hosting > `pointcamp-croatia-2026` > release history > Rollback.
 
 ## Conventions
 - Work on `main`. No feature branches, no Firebase preview channels.
