@@ -434,7 +434,7 @@ one block, appear once), image alt texts marked _(alt)_, and links.
 - _(link)_ Viber → viber://chat?number=%2B380662217373
 - _(link)_ WhatsApp → https://wa.me/+380662217373
 - _(link)_ contact@pointcamp.com.ua → mailto:contact@pointcamp.com.ua
-- _(link)_ Публічна оферта → https://docs.google.com/document/d/13lEa7g0Lf6Rs6e8C4CJ_l-q6S_82_bxXiwP9sBN7R5s/preview
-- _(link)_ Обробка персональних даних → https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview
+- _(link)_ Публічна оферта → https://docs.google.com/document/d/1_Bo9ciNqSJoUgiO2fjNg5EcY4oSennpgkrK0b6R4_4o/preview
+- _(link)_ Обробка персональних даних → https://drive.google.com/file/d/1X53n_B0ZC4F87UTKorWTiP-pTQzzflGD/preview
 
 ---

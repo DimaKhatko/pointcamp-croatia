@@ -349,7 +349,7 @@ export function ZFooter() {
             <ul className="mt-2">
               <li>
                 <a
-                  href="https://docs.google.com/document/d/13lEa7g0Lf6Rs6e8C4CJ_l-q6S_82_bxXiwP9sBN7R5s/preview"
+                  href="https://docs.google.com/document/d/1_Bo9ciNqSJoUgiO2fjNg5EcY4oSennpgkrK0b6R4_4o/preview"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center text-[15px] text-zink underline underline-offset-4"
@@ -359,7 +359,7 @@ export function ZFooter() {
               </li>
               <li>
                 <a
-                  href="https://drive.google.com/file/d/16D4I7OvCw2L4-G1QejjEtVx3G4P448ob/preview"
+                  href="https://drive.google.com/file/d/1X53n_B0ZC4F87UTKorWTiP-pTQzzflGD/preview"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center text-[15px] text-zink underline underline-offset-4"
