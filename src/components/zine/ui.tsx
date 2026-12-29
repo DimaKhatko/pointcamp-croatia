@@ -168,7 +168,7 @@ export function Polaroid({
         />
       )}
       <span
-        className="relative block overflow-hidden bg-zsand"
+        className="relative block overflow-hidden bg-zglow"
         style={{ aspectRatio: ratio ?? `${item.w} / ${item.h}` }}
       >
         <img

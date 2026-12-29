@@ -294,7 +294,7 @@ export function ZFooter() {
   const [year, setYear] = useState<number | null>(null);
   useEffect(() => setYear(new Date().getFullYear()), []);
   return (
-    <footer className="border-t-[1.5px] border-zink bg-zsand/60 pb-28 pt-12 md:pb-12">
+    <footer className="border-t-[1.5px] border-zink bg-zsurface pb-28 pt-12 md:pb-12">
       <Wrap>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>

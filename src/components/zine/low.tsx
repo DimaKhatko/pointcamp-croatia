@@ -105,7 +105,7 @@ export function ZResort() {
               </div>
             </div>
           </div>
-          <div className="z-card relative rounded-[1.25rem] bg-zsand p-5 md:p-7">
+          <div className="z-card relative rounded-[1.25rem] bg-zsunlight p-5 md:p-7">
             <span aria-hidden className="z-tape -top-3 right-10 rotate-2" />
             <h3 className="text-xl font-extrabold text-zink">Побут і дорога — без сюрпризів</h3>
             <dl className="mt-4 space-y-3">
@@ -275,7 +275,10 @@ export function ZReviews() {
             </li>
           ))}
           {QUOTES.map((q) => (
-            <li key={q.name} className={cn(SLIDE, "z-card flex flex-col rounded-2xl bg-zsand p-5")}>
+            <li
+              key={q.name}
+              className={cn(SLIDE, "z-card flex flex-col rounded-2xl bg-zsunlight p-5")}
+            >
               <blockquote className="text-[15px] leading-relaxed text-zink">«{q.quote}»</blockquote>
               <p className="mt-auto pt-3 font-hand text-xl text-zpurple">— {q.name}</p>
             </li>
@@ -389,7 +392,7 @@ export function ZPass() {
                 ))}
               </ul>
             </div>
-            <div className="z-card rounded-[1.25rem] bg-zsand p-5 md:p-7">
+            <div className="z-card rounded-[1.25rem] bg-zsurface p-5 md:p-7">
               <h3 className="text-xl font-extrabold text-zink">Не входить</h3>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {NOT_INCLUDED.map((i) => (
@@ -399,7 +402,7 @@ export function ZPass() {
                       className="mt-0.5 h-4 w-4 shrink-0 text-zmuted"
                       strokeWidth={3}
                     />
-                    {i}
+                    {i.replace(" €", "\u00a0€")}
                   </li>
                 ))}
               </ul>

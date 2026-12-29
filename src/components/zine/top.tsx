@@ -153,7 +153,7 @@ export function ZHero() {
                 alt="Діти й вожаті табору разом"
                 sizes="(min-width: 768px) 340px, 62vw"
                 priority
-                className="block aspect-square w-full bg-zsand object-cover"
+                className="block aspect-square w-full bg-zglow object-cover"
               />
               <figcaption className="px-1 pb-1 pt-2 font-hand text-[1.1rem] leading-tight text-zink md:text-2xl">
                 The squad
@@ -178,7 +178,7 @@ export function ZHero() {
                 image="hero-duck"
                 alt="Дівчинка в касці з гумовою качкою у мотузковому парку"
                 sizes="(min-width: 768px) 230px, 40vw"
-                className="block aspect-square w-full bg-zsand object-cover"
+                className="block aspect-square w-full bg-zglow object-cover"
               />
               <figcaption className="px-1 pb-1 pt-2 whitespace-nowrap font-hand text-[0.95rem] leading-tight text-zink sm:text-[1.15rem] md:text-[1.4rem]">
                 Helmet on. Duck on.

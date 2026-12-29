@@ -284,7 +284,7 @@ export function ZAge() {
             </div>
           </div>
         ))}
-        <p className="z-card mt-5 flex flex-col gap-3 rounded-2xl bg-zsand p-5 text-base font-bold leading-snug text-zink md:flex-row md:items-center md:text-lg">
+        <p className="z-card mt-5 flex flex-col gap-3 rounded-2xl bg-zsunlight p-5 text-base font-bold leading-snug text-zink md:flex-row md:items-center md:text-lg">
           <span className="self-start rounded-[5px] bg-zpurple px-2.5 py-1.5 text-[11px] font-bold uppercase leading-none tracking-[0.09em] text-zglow md:self-auto">
             Головне
           </span>
